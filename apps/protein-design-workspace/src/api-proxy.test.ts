@@ -1,24 +1,34 @@
 // The dev proxy is an allowlist: a route missing from it 404s in the browser
 // while every unit test passes. That is how /api/mrna-construct shipped broken.
-import { readdirSync, readFileSync } from "node:fs";
+// Files are read with import.meta.glob so this needs no node types.
 import { describe, expect, it } from "vitest";
 
-// vitest runs with the app directory as its root.
-const config = readFileSync("vite.config.ts", "utf8");
+// Vite requires these option objects to be inline literals.
+const config = Object.values(
+  import.meta.glob("../vite.config.ts", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }) as Record<string, string>,
+)[0];
+
+const sources = import.meta.glob("./**/*.ts", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>;
 
 function proxyKeys(): string[] {
   const block = config.slice(config.indexOf("proxy: {"), config.indexOf("},\n    },"));
-  return [...block.matchAll(/"(\/api\/[^"]+)": devApi/g)].map((m) => m[1]);
+  return [...block.matchAll(/"(\/api\/[^"]+)": devApi/g)].map((match) => match[1]);
 }
 
 function declaredPaths(): { name: string; path: string }[] {
   const found: { name: string; path: string }[] = [];
-  const files = readdirSync("src", { recursive: true, encoding: "utf8" })
-    .filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts"));
-  for (const file of files) {
-    const source = readFileSync(`src/${file}`, "utf8");
-    for (const m of source.matchAll(/export const ([A-Z_]+PATH) = "(\/api\/[^"]+)"/g)) {
-      found.push({ name: m[1], path: m[2] });
+  for (const [file, source] of Object.entries(sources)) {
+    if (file.endsWith(".test.ts")) continue;
+    for (const match of source.matchAll(/export const ([A-Z_]+PATH) = "(\/api\/[^"]+)"/g)) {
+      found.push({ name: match[1], path: match[2] });
     }
   }
   return found;
