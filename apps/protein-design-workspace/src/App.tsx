@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CoordinatorTracePanel } from "./CoordinatorTracePanel";
 import { ProteinDesignModule } from "./protein-design/ProteinDesignModule";
+import { MrnaDesignModule } from "./mrna-design/MrnaDesignModule";
 import { SupervisorMark } from "./protein-design/DesignRequest";
 import { DesignJourney, type DesignJourneyRecord } from "./DesignJourney";
 import { RecordedResultsPanel } from "./RecordedResultsPanel";
@@ -580,6 +581,19 @@ function BrandMark() {
 
 export function App() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [module, setModule] = useState<ProjectModule>(initialModule);
+
+  function openModule(next: ProjectModule) {
+    setModule(next);
+    const params = new URLSearchParams(window.location.search);
+    if (next === "protein") {
+      params.delete("module");
+    } else {
+      params.set("module", next);
+    }
+    const query = params.toString();
+    window.history.replaceState({}, "", query ? `/?${query}` : "/");
+  }
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -631,25 +645,38 @@ export function App() {
           </div>
         </div>
         <nav className="project-nav" aria-label="Project modules">
-          <button type="button" aria-current="page">
+          <button
+            type="button"
+            aria-current={module === "protein" ? "page" : undefined}
+            onClick={() => openModule("protein")}
+          >
             Protein Design
           </button>
           <button type="button" disabled>
             Target Discovery
             <span className="project-nav-state">Not available</span>
           </button>
-          <button type="button" disabled>
+          <button
+            type="button"
+            aria-current={module === "mrna" ? "page" : undefined}
+            onClick={() => openModule("mrna")}
+          >
             mRNA Design
-            <span className="project-nav-state">Not available</span>
+            <span className="project-nav-state">In progress</span>
           </button>
         </nav>
       </header>
-      <main>
-        <ProteinDesignModule />
-      </main>
+      <main>{module === "mrna" ? <MrnaDesignModule /> : <ProteinDesignModule />}</main>
       <p className="disclaimer">© {new Date().getFullYear()} Cellertz Bio</p>
     </div>
   );
+}
+
+/** Which product module the page shows. The URL carries it so a link reopens it. */
+type ProjectModule = "protein" | "mrna";
+
+function initialModule(): ProjectModule {
+  return new URLSearchParams(window.location.search).get("module") === "mrna" ? "mrna" : "protein";
 }
 
 function initialArea(): Area {

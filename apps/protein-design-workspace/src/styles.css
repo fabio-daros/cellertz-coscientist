@@ -1877,3 +1877,58 @@ th {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---- mRNA Design module ---------------------------------------------- */
+/* Its own prefix so nothing here can reach the protein workspace. */
+
+.mrna-module { display: flex; flex-direction: column; gap: 1.25rem; }
+.mrna-panel {
+  border: 1px solid var(--border, #d6dbd9);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface, #fff);
+}
+.mrna-panel h2 { margin: 0 0 0.6rem; font-size: 1.05rem; }
+.mrna-note { font-size: 0.85rem; opacity: 0.78; margin: 0.4rem 0; max-width: 72ch; }
+.mrna-fields { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 0.9rem; }
+.mrna-fields label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; font-weight: 600; }
+.mrna-fields textarea {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  resize: vertical;
+  word-break: break-all;
+}
+.mrna-fields select { align-self: flex-start; font: inherit; font-weight: 400; }
+.mrna-count { font-weight: 400; font-size: 0.78rem; opacity: 0.7; font-variant-numeric: tabular-nums; }
+
+.mrna-report { margin-top: 1rem; }
+.mrna-verdict-ok { font-weight: 600; color: #0b7a68; margin: 0 0 0.7rem; }
+.mrna-verdict-bad { font-weight: 600; color: #a2620c; margin: 0 0 0.7rem; }
+.mrna-refused { font-weight: 600; color: #a2620c; }
+
+.mrna-strand {
+  display: flex;
+  height: 26px;
+  border: 1px solid var(--border, #d6dbd9);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.mrna-strand i { display: block; }
+.mrna-seg-fixed { background: #d8dedc; }
+.mrna-seg-designed { background: #9ec8bc; }
+
+.mrna-facts { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin: 0.5rem 0 0; font-size: 0.82rem; }
+.mrna-facts dt { font-weight: 600; opacity: 0.7; }
+.mrna-facts dd { margin: 0 1rem 0 0; font-variant-numeric: tabular-nums; }
+
+.mrna-checks { list-style: none; padding: 0; margin: 0.9rem 0 0; display: flex; flex-direction: column; gap: 0.45rem; }
+.mrna-checks li { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; font-size: 0.84rem; align-items: baseline; }
+.mrna-checks li::before { font-weight: 700; flex: none; }
+.mrna-checks li.mrna-ok::before { content: "\2713"; color: #0b7a68; }
+.mrna-checks li.mrna-bad::before { content: "\26A0"; color: #a2620c; }
+.mrna-checks li span { opacity: 0.75; font-size: 0.8rem; }
+
+.mrna-pending { border-style: dashed; }
+.mrna-pending ul { margin: 0.6rem 0 0; padding-left: 1.1rem; font-size: 0.86rem; }
+.mrna-pending li { margin: 0.35rem 0; max-width: 74ch; }

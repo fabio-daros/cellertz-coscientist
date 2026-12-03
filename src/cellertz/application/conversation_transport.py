@@ -114,6 +114,7 @@ def configured_handler(
         READINESS_PATH,
         handle_read_scientific_runner_readiness,
     )
+    from cellertz.application.mrna_construct_transport import MRNA_CONSTRUCT_PATH
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self) -> None:
@@ -337,6 +338,10 @@ def configured_handler(
                 from cellertz.application.generation_plan import handle_generation_plan
 
                 status, payload = handle_generation_plan(generation_plans, body, "dispatch")
+            elif path == MRNA_CONSTRUCT_PATH:
+                from cellertz.application.mrna_construct_transport import handle_mrna_construct
+
+                status, payload = handle_mrna_construct(body)
             elif path == "/api/attempt-coordinator" and coordinator is not None:
                 from cellertz.application.attempt_coordinator import handle_attempt_coordinator
 

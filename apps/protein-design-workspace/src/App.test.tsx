@@ -110,10 +110,12 @@ describe("protein design prototype", () => {
     expect(within(modules).getByRole("button", { name: "Protein Design" })).toBeEnabled();
     expect(
       within(modules).getAllByRole("button").map((item) => (item.textContent ?? "").replace(/\s+/g, " ").trim()),
-    ).toEqual(["Protein Design", "Target DiscoveryNot available", "mRNA DesignNot available"]);
+    ).toEqual(["Protein Design", "Target DiscoveryNot available", "mRNA DesignIn progress"]);
     expect(within(modules).getByRole("button", { name: "Protein Design" })).toHaveAttribute("aria-current", "page");
     expect(within(modules).getByRole("button", { name: /Target Discovery/ })).toBeDisabled();
-    expect(within(modules).getByRole("button", { name: /mRNA Design/ })).toBeDisabled();
+    // mRNA is reachable now: its construct check runs. Target Discovery is still nothing.
+    expect(within(modules).getByRole("button", { name: /mRNA Design/ })).toBeEnabled();
+    expect(within(modules).getByRole("button", { name: /mRNA Design/ })).not.toHaveAttribute("aria-current");
     expect(modules).toHaveTextContent("Not available");
     expect(screen.queryByRole("navigation", { name: "Protein Design" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Plan" })).not.toBeInTheDocument();
