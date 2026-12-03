@@ -10,6 +10,7 @@ form a strand at all (not DNA, empty, duplicate names) are a 400.
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 from cellertz.domains.mrna_design import BuildingBlock, Construct, ConstructRefused, validate_construct
@@ -25,16 +26,20 @@ def _rejected(reason: str) -> dict[str, Any]:
     return {"status": "construct_rejected", "reason": reason, "valid": False}
 
 
-def handle_mrna_construct(body: object) -> tuple[int, dict[str, Any]]:
+def handle_mrna_construct(body: bytes) -> tuple[int, dict[str, Any]]:
     """Validate an assembly. The reply is the report the screen draws."""
 
-    if not isinstance(body, dict):
+    try:
+        payload_in = json.loads(body)
+    except (json.JSONDecodeError, TypeError, ValueError):
+        return 400, _rejected("body_not_json")
+    if not isinstance(payload_in, dict):
         return 400, _rejected("body_not_an_object")
-    unknown = sorted(set(body) - _BODY_KEYS)
+    unknown = sorted(set(payload_in) - _BODY_KEYS)
     if unknown:
         return 400, _rejected(f"unknown_keys:{','.join(unknown)}")
 
-    raw = body.get("blocks")
+    raw = payload_in.get("blocks")
     if not isinstance(raw, list) or not raw:
         return 400, _rejected("blocks_missing")
     if len(raw) > _MAX_BLOCKS:
@@ -59,7 +64,7 @@ def handle_mrna_construct(body: object) -> tuple[int, dict[str, Any]]:
         except ConstructRefused as refused:
             return 400, _rejected(str(refused))
 
-    protein = body.get("protein")
+    protein = payload_in.get("protein")
     if protein is not None and not isinstance(protein, str):
         return 400, _rejected("protein_not_a_string")
 
