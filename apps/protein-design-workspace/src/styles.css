@@ -1932,3 +1932,31 @@ th {
 .mrna-pending { border-style: dashed; }
 .mrna-pending ul { margin: 0.6rem 0 0; padding-left: 1.1rem; font-size: 0.86rem; }
 .mrna-pending li { margin: 0.35rem 0; max-width: 74ch; }
+
+.mrna-table {
+  border-collapse: collapse;
+  margin: 0.75rem 0 1.25rem;
+  width: 100%;
+  font-size: 0.9rem;
+}
+.mrna-table th,
+.mrna-table td {
+  border-bottom: 1px solid #e3e6e3;
+  padding: 0.35rem 0.6rem;
+  text-align: right;
+}
+.mrna-table thead th,
+.mrna-table tbody th {
+  text-align: left;
+  font-weight: 600;
+}
+.mrna-table tbody tr.mrna-total th,
+.mrna-table tbody tr.mrna-total td {
+  border-top: 2px solid #c8cdc8;
+  border-bottom: none;
+  font-weight: 600;
+}
+.mrna-panel input[type="file"] {
+  display: block;
+  margin-top: 0.35rem;
+}

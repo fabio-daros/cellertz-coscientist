@@ -162,12 +162,13 @@ describe("MrnaDesignModule", () => {
     expect(screen.getByRole("button", { name: /validate construct/i })).toBeInTheDocument();
   });
 
-  it("says what is not built instead of showing a shell that looks ready", async () => {
+  it("offers the library panel on Results, and still names what is not built", async () => {
     const user = userEvent.setup();
     render(<MrnaDesignModule />);
     await user.click(screen.getByRole("tab", { name: "Results" }));
-    expect(screen.getByText(/no campaign has run/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^evaluated library$/i)).toBeInTheDocument();
     expect(screen.getByText(/behind an MCP server/i)).toBeInTheDocument();
+    expect(screen.getByText(/the front as a scatter/i)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /approve/i })).not.toBeInTheDocument();
   });
 });

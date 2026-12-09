@@ -5,6 +5,16 @@ discipline: this package and domains/protein_design never reference
 each other in either direction.
 """
 
+from cellertz.domains.mrna_design.library import (
+    Decile,
+    LibraryAnalysis,
+    LibraryRecord,
+    LibraryRefused,
+    analyse_library,
+    deciles,
+    deduplicate,
+    pareto_front,
+)
 from cellertz.domains.mrna_design.construct import (
     BuildingBlock,
     Construct,
@@ -17,6 +27,14 @@ from cellertz.domains.mrna_design.construct import (
 
 __all__ = [
     "BuildingBlock",
+    "Decile",
+    "LibraryAnalysis",
+    "LibraryRecord",
+    "LibraryRefused",
+    "analyse_library",
+    "deciles",
+    "deduplicate",
+    "pareto_front",
     "Construct",
     "ConstructCheck",
     "ConstructReport",

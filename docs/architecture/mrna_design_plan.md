@@ -347,13 +347,14 @@ naturalness, TE and half-life; his longer reply to it supports that.
 | N3 | What is `filter`'s default epsilon, and does epsilon 0 give the exact front? | phase 1 | decides exact versus approximate fronts at scale |
 | N4 | Can every MCP response carry binary version + config sha256 + per-evaluator version? **Now the load-bearing question:** remote, we can hash nothing ourselves | phase 3 | without it a recorded campaign is not reproducible and a silent config change is undetectable (11.3, requirement 3) |
 | N5 | What does `minimize` do, and does it take a mask and a seed? | none | may replace part of the resampling move |
+| N7 | **Two masks, not one.** His briefing section 2: generation uses `0-59,1709-1978` (TAA fixed) and evaluation `0-59,1712-1978` (TAA inside the CDS), ~0.015 of naturalness apart. Does every metrics response say which mask produced it? | **phase 1** | mixing them silently makes our numbers incomparable with his; see 9.2 P1 |
 | N6 | Does the config register an **immunogenicity** evaluator, and anything for **ribosome dynamics** (codon ramp, tRNA adaptation, pause sites) beyond `te_mean`? | phase 5 | decides whether these are axes we can measure or gaps we declare |
 
 ### 9.2 For the professor
 
 | # | question | blocks | effect |
 | --- | --- | --- | --- |
-| P1 | Which reference sequence is the bar for "found", or which per-axis floors? | **phase 5** | it is the `BarProfile`; with no answer no campaign can be approved |
+| P1 | Which reference sequence is the bar for "found", or which per-axis floors? **And under which mask:** correcting the references by 0.013 takes Ai01 and Ai17 off the front (measured on his published library), so the bar moves with the convention | **phase 5** | it is the `BarProfile`; with no answer no campaign can be approved |
 | P2 | Which manufacturing limits apply: restriction enzymes to avoid, stop-codon policy, organism, vector, maximum homopolymer run? | phase 5 | hard constraints in the profile and fields of the synthesis export |
 | P3 | ~~Are the UTRs fixed, or part of the design?~~ **Answered by his question 1: they vary.** Still open: is the target host human? | phase 1 | the interaction study (10.3) is now a campaign type, and a design's identity is the UTR+CDS combination |
 | P4 | What is the first real protein after Fluc? | phase 4 | a second worked example, so nothing is tuned to one construct |
@@ -531,8 +532,8 @@ The domain code still talks to one protocol. Only the adapter behind it changes:
 
 ```python
 class CodonscopeRunner(Protocol):
-    def sample(self, strand, mask, generator, n, seed) -> LibraryRef: ...
-    def evaluate(self, library: LibraryRef, mask, expressions) -> MetricsRef: ...
+    def sample(self, strand, generation_mask, generator, n, seed) -> LibraryRef: ...
+    def evaluate(self, library: LibraryRef, evaluation_mask, expressions) -> MetricsRef: ...
     def doctor(self) -> DoctorReport: ...
 ```
 

@@ -32,6 +32,7 @@ export default defineConfig({
       "/api/generation-plan/dispatch": devApi,
       "/api/generation-plan/apptainer-demonstration": devApi,
       "/api/mrna-construct": devApi,
+      "/api/mrna-library": devApi,
       "/api/design-draft": devApi,
       "/api/design-supervisor": devApi,
       "/api/design-journeys": devApi,

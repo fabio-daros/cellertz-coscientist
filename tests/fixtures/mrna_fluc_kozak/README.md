@@ -30,14 +30,25 @@ They are the fixture every phase-1 exit check in
 - Four of the seven references are dominated by **nothing**, which is what makes
   "no hit" measurable (see the plan, section 6).
 
-## Two limits to know before writing a test
+## Three limits to know before writing a test
 
 1. **The library carries no strands.** So the exact Hamming picks of his shortlist
    cannot be reproduced from it; that check is property-based until a real run
    supplies strands. Only `fluc_kozak_shortlist10.json` has sequence.
-2. **His own inconsistencies are preserved here, not fixed.** His prose says "80
-   Pareto sequences" where the data gives 109; `pareto_with_strands_kozak.py` reads
-   `fluc_stop_eval_*` while his documented commands write `fluc_kozak_eval_*`; and
-   `deg_score_library.py` asserts a strand length of 1975 while this campaign's
-   strands are 1978 (the stop codon was added later). Port the behaviour, not the
-   bugs.
+2. **Three things that read as his mistakes are campaign history.** His briefing
+   `FLuc_library_generation_and_prioritization.md` (2026-12-09) names three runs:
+   run 1 (HBB UTRs, no Kozak, 125 Pareto of 2,171), run 2 (Kozak, still no stop
+   codon, **80** of 2,168) and run 3, the authoritative one (TAA fixed, **109** of
+   2,173). So "80 Pareto sequences" is run 2, not an error; `deg_score_library.py`
+   asserting 1975 nt is run 2 (59 + 1650 + 266, before the stop was added); and
+   `fluc_stop_eval_*` is run 3's directory. Runs 1 and 2 are superseded: cite their
+   numbers only to explain history.
+
+3. **The seven references are scored under a different mask from the 2,173
+   generated designs.** His section 2: generation uses `0-59,1709-1978` (the TAA is
+   fixed) and evaluation uses `0-59,1712-1978` (the TAA is inside the evaluated
+   CDS); the two differ by about 0.015 of naturalness. The reference rows here
+   (FLuc_0001 at 0.8363) carry the earlier convention while the generated rows do
+   not, and the `pareto` flag was computed over the mixture. Correct the references
+   by 0.013 or more and **Ai01 and Ai17 leave the front**, dominated by 17 beam
+   designs. Do not treat `pareto` on a reference row as settled.
